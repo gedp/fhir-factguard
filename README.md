@@ -1,34 +1,35 @@
-# FHIR FactGuard - Clinical Zero-Trust Security 🛡️🩺
+# FHIR FactGuard: Clinical zero-trust security 🛡️🩺
 
-**FHIR FactGuard** is a Zero-Trust security layer built on top of the **Prompt Opinion** platform (ADK + MCP). It intercepts, audits, and validates clinical assertions and decisions made by general-purpose language models, cross-referencing them in real-time against the patient's FHIR history and standardized medical terminology (RxNorm).
+**FHIR FactGuard** is a zero-trust safety layer for the **Prompt Opinion** platform. It monitors and validates clinical decisions made by AI models by cross-referencing them with actual patient data (FHIR) and official medical standards (RxNorm) in real-time.
 
-## 🚀 The Problem
-LLMs in clinical environments tend to hallucinate treatments or ignore the patient's complete medical history (e.g., allergies, contraindications). A clinical agent prescribing a dangerous medication (by failing to check the history) can have fatal consequences.
+## 🚀 Why we built this
+When LLMs are used in clinics, they sometimes make mistakes—like "hallucinating" treatments or missing critical details in a patient's history (allergies, past reactions, etc.). In a medical setting, a wrong prescription isn't just a bug; it's a serious risk. FactGuard was created to catch these errors before they reach a patient.
 
-## 💡 The Solution
-FactGuard acts as a "Guardrail" (Safety Orchestrator) that silently listens to the Agent-to-Agent (A2A) message bus. When it detects a clinical intent (e.g., prescribing a medication):
-1. **Intercepts** the message on the A2A network.
-2. **Normalizes** the medical term using the **RxNorm** API.
-3. **Validates** against the patient's **FHIR** server to detect allergies and intolerances.
-4. **Calculates a CGI (Clinical Grounding Index)**. If the CGI is low, it emits a **BLOCK** signal and stops the action, generating a stateless Base64 **Audit ID** for traceability.
+## 💡 How it works
+FactGuard sits as a "guardrail" on the message bus where AI agents talk to each other. When an agent suggests a clinical action (like prescribing a drug), FactGuard jumps in:
+1. **Intercepts** the message immediately.
+2. **Normalizes** the medication name using the **RxNorm** API so there's no ambiguity.
+3. **Validates** the suggestion against the patient's **FHIR** record to check for allergies or conflicts.
+4. **Scores the risk** using our Clinical Grounding Index (CGI). If things look shaky, it sends a **BLOCK** signal to stop the action and generates an **Audit ID** for full traceability.
 
-## 🏗️ Architecture
-The project consists of three main components:
-* `server.py`: MCP Server exposing the `validate_clinical_intent` and `get_clinical_provenance` tools. It uses direct REST calls (httpx) ensuring zero heavy dependencies.
-* `safety_agent.py`: Python orchestration agent using `po_adk.A2aListener`. It monitors the clinical consultations topic.
-* `clinical_agent_sim.py`: Simulator for the demo that emits a risky medical prescription to trigger the system.
+## 🏗️ Under the hood
+The system is built with three main parts:
+* `server.py`: Our MCP server that handles the heavy lifting—like the `validate_clinical_intent` and `get_clinical_provenance` tools. We kept it light by using direct REST calls (httpx) to avoid bulky dependencies.
+* `safety_agent.py`: The brains of the operation. It uses `po_adk.A2aListener` to keep an eye on all clinical conversations.
+* `clinical_agent_sim.py`: A quick simulator we use to show what happens when the system catches a risky prescription.
 
-## 🛠️ Local Execution (Demo)
+## 🛠️ Getting started (demo)
 ```bash
-# 1. Install dependencies
+# 1. Grab the dependencies
 pip install -r requirements.txt
 
-# 2. Start the MCP Server (Terminal 1)
+# 2. Fire up the MCP server
 python server.py
 
-# 3. Start the Safety Agent (Terminal 2)
+# 3. Start the safety agent
 python safety_agent.py
 
-# 4. Trigger the Simulated Agent (Terminal 3)
+# 4. Run the simulation to see it in action
 python clinical_agent_sim.py
 ```
+
