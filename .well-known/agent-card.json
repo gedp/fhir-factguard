@@ -1,0 +1,20 @@
+{
+  "specVersion": "1.0",
+  "name": "FHIR FactGuard",
+  "description": "Zero-Trust clinical safety supervisor for validating claims against FHIR and RxNorm.",
+  "extensions": [
+    {
+      "type": "fhir-context",
+      "version": "1.0"
+    }
+  ],
+  "capabilities": {
+    "a2a": {
+      "supported": true,
+      "topic": "clinical-consultations"
+    },
+    "mcp": {
+      "supported": true
+    }
+  }
+}

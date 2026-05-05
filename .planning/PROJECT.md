@@ -16,13 +16,14 @@ AI agents in healthcare often make probabilistic claims (hallucinations) that ca
 ## Requirements
 
 ### Validated
-(None yet — ship to validate)
+- [x] **Phase 1: SHARP Context Extraction** — Completed via `po_adk` integration in `server.py`.
+- [x] **Phase 2: FHIR Grounding Engine** — Implemented in `validate_clinical_intent`.
+- [x] **Phase 3: Clinical Grounding Index (CGI)** — 0.0-1.0 scoring logic implemented.
+- [x] **Phase 4: A2A Safety Alerts** — `BLOCK`/`ALERT` interventions implemented in `safety_agent.py`.
+- [x] **Módulo 2: FHIR Quality Audit** — Integrated as a standalone MCP tool for EHR integrity.
 
 ### Active
-- [ ] **Phase 1: SHARP Context Extraction** — Automatically ingest `x-patient-id` and `x-fhir-server-url` from metadata headers.
-- [ ] **Phase 2: FHIR Grounding Engine** — Implement tools to query `AllergyIntolerance` and `MedicationRequest` resources.
-- [ ] **Phase 3: Clinical Grounding Index (CGI)** — Calculate a 0.0-1.0 score indicating the level of factual support for a claim.
-- [ ] **Phase 4: A2A Safety Alerts** — Emit `BLOCK`, `ALERT`, or `VALID` notifications via the A2A protocol.
+(All core requirements for the hackathon MVP are validated and deployed)
 
 ### Out of Scope
 - **Direct EHR Writing:** The system is read-only to maintain strict security boundaries.
@@ -32,9 +33,10 @@ AI agents in healthcare often make probabilistic claims (hallucinations) that ca
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| **Python ADK** | Official Prompt Opinion support for FHIR and A2A; best-in-class health data libraries. | — Pending |
-| **Two-Tool MCP** | Separates Intent (decision) from Provenance (audit), improving performance and UX. | — Pending |
-| **RxNorm Normalization** | Essential for reliable drug-to-drug and drug-to-allergy checking. | — Pending |
+| **Python ADK** | Official Prompt Opinion support for FHIR and A2A; best-in-class health data libraries. | **Success** |
+| **Two-Tool MCP** | Separates Intent (decision) from Provenance (audit), improving performance and UX. | **Success** |
+| **RxNorm Normalization** | Essential for reliable drug-to-drug and drug-to-allergy checking. | **Success** |
+| **Public SSE Server** | Enables direct integration with the platform via domain/IP without stdio limitations. | **Success** |
 
 ## Evolution
 This document evolves at phase transitions and milestone boundaries.
